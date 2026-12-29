@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 countdown</title>
+<meta name="claude:search" content="Countdown Timer 2027>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#b8c6ff;--card:#fff;--ink:#000;--line:#000;--y:#ffe14d;--p:#ff7ac6;--g:#7dffa1;--o:#ff9d4d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#23204a;--card:#34315f;--ink:#fff;--line:#000}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#23204a;--card:#34315f;--ink:#fff;--line:#000}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px 'Space Grotesk',system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 18px}
+.box{border:4px solid var(--line);box-shadow:8px 8px 0 var(--line);background:var(--card);margin-bottom:24px}
+.pop{background:var(--c);color:#000}
+header{padding:20px;--c:var(--y);transform:rotate(-1deg)}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1}
+header p{margin-top:8px}
+.clock,.totals{display:grid;gap:18px;margin-bottom:24px}
+.clock{grid-template-columns:repeat(4,1fr)}
+.totals{grid-template-columns:repeat(3,1fr)}
+.clock .box,.totals .box{margin:0;padding:14px 6px;text-align:center;min-width:0}
+b{display:block;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock b{font-size:clamp(1.8rem,8vw,4.5rem)}
+.totals b{font-size:clamp(1.1rem,4.5vw,2.2rem)}
+.tick{animation:tick .45s}
+@keyframes tick{0%{transform:perspective(300px) rotateX(-90deg)}60%{transform:perspective(300px) rotateX(25deg) scale(1.12)}}
+body{overflow-x:hidden}
+header{animation:wobble 3s ease-in-out infinite}
+@keyframes wobble{50%{transform:rotate(1.2deg) scale(1.01)}}
+.clock .box,.totals .box{animation:pop .7s cubic-bezier(.2,1.8,.4,1) backwards,float 3s ease-in-out 1s infinite}
+.box:nth-child(2){animation-delay:.1s,1.3s!important}.box:nth-child(3){animation-delay:.2s,1.6s!important}.box:nth-child(4){animation-delay:.3s,1.9s!important}.box:nth-child(5){animation-delay:.4s,2.2s!important}.box:nth-child(6){animation-delay:.5s,2.5s!important}
+@keyframes pop{from{scale:0;rotate:-20deg}}
+@keyframes float{50%{translate:0 -8px;rotate:1.5deg}}
+#grid span{animation:wave 4s ease-in-out infinite;animation-delay:calc(var(--i)*12ms)}
+@keyframes wave{8%{transform:scale(1.6) rotate(90deg);background:var(--y)}16%{transform:none}}
+.shape{position:fixed;z-index:-1;width:60px;height:60px;border:4px solid #000;box-shadow:5px 5px 0 #000;animation:drift 12s linear infinite}
+@keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-120px) rotate(360deg)}}
+.bit{position:fixed;width:14px;height:14px;border:2px solid #000;pointer-events:none;z-index:9}
+button{font:700 1.1rem 'Space Grotesk',system-ui,sans-serif;background:var(--g);color:#000;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:12px 20px;margin-bottom:24px;cursor:pointer}
+button:active{translate:6px 6px;box-shadow:none}
+h2{font-size:1.2rem;margin-bottom:10px}
+section{padding:16px}
+.bar{height:34px;border:4px solid var(--line);background:var(--card)}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--p) 0 12px,#000 12px 16px);background-size:200% 100%;animation:move 6s linear infinite}
+@keyframes move{to{background-position:226px 0}}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;margin-top:14px}
+#grid h3{font-size:1rem;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+#grid span{aspect-ratio:1;border:2px solid var(--line);cursor:pointer}
+#grid span[data-sel]{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+#info{margin-top:12px;font-weight:700}
+.digital{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:24px}
+.digital .box{margin:0;padding:16px 8px;text-align:center;min-width:0;background:#000;color:var(--c);border-color:var(--c)}
+.digital b{font-size:clamp(2rem,6.5vw,3.6rem);margin:6px 0}
+@media(max-width:640px){.digital{grid-template-columns:1fr}.digital b{font-size:clamp(2rem,12vw,3.6rem)}}
+#grid .past{background:var(--o)}
+#grid .now{background:var(--g);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:var(--p)}}
+@media(max-width:560px){.clock{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="pre" hidden>
+<header class="box pop"><h1>2027 starts in</h1><p>This page opens on 1 January 2027.</p></header>
+<div class="clock">
+<div class="box pop" style="--c:var(--p)"><b id="pd">0</b>days</div>
+<div class="box pop" style="--c:var(--g)"><b id="ph">0</b>hours</div>
+<div class="box pop" style="--c:var(--y)"><b id="pm">0</b>minutes</div>
+<div class="box pop" style="--c:var(--o)"><b id="ps">0</b>seconds</div>
+</div>
+</main>
+<main id="app" hidden>
+<header class="box pop"><h1 id="title">Time left in 2027</h1><p id="status"></p></header>
+<div class="digital">
+<div class="box" style="--c:var(--g)">Current time<b id="nowt">--:--:--</b><span id="nowd"></span></div>
+<div class="box" style="--c:var(--y)">Time left<b id="leftt">--:--:--</b>hours : minutes : seconds</div>
+</div>
+<div class="clock" id="clock"></div>
+<button id="party">Throw confetti</button>
+<h2>Everything left, counted in one unit at a time</h2>
+<div class="totals" id="totals"></div>
+<section class="box"><h2 id="dpct"></h2><div class="bar"><i id="dfill"></i></div></section>
+<section class="box"><h2 id="pct"></h2><div class="bar"><i id="fill"></i></div><p id="info" aria-live="polite">Tap a square to see its date. Weeks start on Monday.</p><div id="grid" tabindex="0" aria-label="Days of 2027. Use the arrow keys to pick a date."></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const start=new Date(2027,0,1), end=new Date(2028,0,1), DAY=864e5;
+function cards(el,list){list.forEach(([k,label,color])=>{
+  $(el).insertAdjacentHTML('beforeend',`<div class="box pop" style="--c:var(--${color})"><b id="${k}">0</b>${label}</div>`)})}
+cards('clock',[['d','days','p'],['h','hours','g'],['m','minutes','y'],['s','seconds','o']]);
+cards('totals',[['mo','months','y'],['w','weeks','p'],['td','days','g'],['th','hours','o'],['tm','minutes','y'],['ts','seconds','p']]);
+const days=[];
+for(let m=0;m<12;m++){const box=document.createElement('div'),g=document.createElement('div');g.className='days';
+  box.innerHTML=`<h3>${new Date(2027,m,1).toLocaleDateString('en-IN',{month:'long'})}</h3>`;box.appendChild(g);$('grid').appendChild(box);
+  for(let d=1;d<=new Date(2027,m+1,0).getDate();d++){const c=document.createElement('span'),date=new Date(2027,m,d);c.style.setProperty('--i',days.length);c.dataset.i=days.length;
+    if(d===1)c.style.gridColumnStart=(date.getDay()+6)%7+1;g.appendChild(c);days.push({c,date})}}
+let sel=-1;
+function info(){if(sel<0)return;const date=days[sel].date,n=Math.round((date-new Date().setHours(0,0,0,0))/DAY),a=Math.abs(n),u=a===1?'day':'days';
+  const t=date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+': '+(n===0?'today':n>0?`in ${a} ${u}`:`${a} ${u} ago`);
+  if($('info').textContent!==t)$('info').textContent=t}
+function pick(i){if(sel>=0)delete days[sel].c.dataset.sel;sel=Math.max(0,Math.min(364,i));days[sel].c.dataset.sel='';info()}
+$('grid').onclick=e=>{if(e.target.dataset.i)pick(+e.target.dataset.i)};
+$('grid').onkeydown=e=>{const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(step){e.preventDefault();pick(sel<0?0:sel+step)}};
+const colors=['#ffe14d','#ff7ac6','#7dffa1','#ff9d4d'], calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(let i=0;i<8;i++){const s=document.createElement('div');s.className='shape';s.style.cssText=`left:${i*13}%;background:${colors[i%4]};animation-delay:-${i*4.3%12}s;border-radius:${i%2?'50%':'0'}`;document.body.appendChild(s)}
+function confetti(){if(calm)return;for(let i=0;i<90;i++){const c=document.createElement('i');c.className='bit';c.style.cssText=`left:50%;top:45%;background:${colors[i%4]}`;document.body.appendChild(c);const x=(Math.random()-.5)*innerWidth,y=(Math.random()-.7)*innerHeight;
+ c.animate([{transform:'none'},{transform:`translate(${x}px,${y}px) rotate(400deg)`,offset:.5},{transform:`translate(${x*1.2}px,${y+innerHeight}px) rotate(900deg)`}],{duration:1800+Math.random()*900,easing:'ease-out'}).onfinish=()=>c.remove()}}
+$('party').onclick=confetti;confetti();
+let done=new Date()>=end;
+function set(id,v){const e=$(id),t=v.toLocaleString('en-IN');if(e.textContent!==t){e.textContent=t;e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}}
+function addMonths(d,n){const r=new Date(d),day=r.getDate();r.setDate(1);r.setMonth(r.getMonth()+n);r.setDate(Math.min(day,new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r}
+let waiting=new Date()<start;
+function update(){
+  const real=new Date(), now=real<start?start:real>end?end:real;
+  $('pre').hidden=real>=start;$('app').hidden=real<start;
+  if(real<start){waiting=true;const w=Math.ceil((start-real)/1000);
+    set('pd',Math.floor(w/86400));set('ph',Math.floor(w/3600)%24);set('pm',Math.floor(w/60)%60);set('ps',w%60);return}
+  if(waiting){waiting=false;confetti()}
+  const sec=Math.ceil((end-now)/1000);
+  const two=n=>String(n).padStart(2,'0');
+  $('nowt').textContent=[real.getHours(),real.getMinutes(),real.getSeconds()].map(two).join(':');
+  $('nowd').textContent=real.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('leftt').textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(two).join(':');
+  let months=0;while(months<12&&addMonths(now,months+1)<=end)months++;
+  set('d',Math.floor(sec/86400));set('h',Math.floor(sec/3600)%24);set('m',Math.floor(sec/60)%60);set('s',sec%60);
+  set('mo',months);set('w',Math.floor(sec/604800));set('td',Math.floor(sec/86400));set('th',Math.floor(sec/3600));set('tm',Math.floor(sec/60));set('ts',sec);
+  if(real<end)$('status').textContent='Counting down to midnight at the end of 31 December 2027.';
+  else{if(!done){done=true;confetti()}$('title').textContent='2027 is complete';$('status').textContent='Happy New Year 2028!'}
+  const p=(now-start)/(end-start)*100;
+  $('pct').textContent=p.toFixed(4)+'% of 2027 gone';$('fill').style.width=p+'%';
+  const today=real>=start&&real<end?Math.round((new Date(real).setHours(0,0,0,0)-start)/DAY):-1;
+  const past=real>=end?365:today;
+  days.forEach(({c},i)=>{const n=i===today?'now':i<past?'past':'';if(c.className!==n)c.className=n});
+  const dp=(real-new Date(real).setHours(0,0,0,0))/DAY*100;
+  $('dpct').textContent=dp.toFixed(2)+'% of today gone';$('dfill').style.width=dp+'%';
+  info();
+}
+update();setInterval(update,250);
+</script>
+</body>
+</html>
